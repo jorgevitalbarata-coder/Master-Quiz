@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #151d35;
+  --panel-2: #1b2542;
+  --text: #f5f7ff;
+  --muted: #9aa7c7;
+  --blue: #4c9aff;
+  --purple: #a78bfa;
+  --green: #42d6a4;
+  --red: #ff7185;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -20%, #263b70 0%, transparent 52%), var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+button, input { font: inherit; }
+.app { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 26px 0 22px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 17px 'Space Grotesk', sans-serif; letter-spacing: 1.2px; }
+.brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; background: linear-gradient(135deg, var(--blue), var(--purple)); color: white; font-size: 21px; }
+.brand-accent { color: var(--blue); }
+.mode-pill { border: 1px solid #344263; border-radius: 30px; padding: 8px 12px; color: #c5cee5; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.intro { text-align: center; padding: 44px 0 28px; }
+.eyebrow { color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 2.5px; }
+h1 { margin: 9px 0; font: 700 clamp(38px, 7vw, 58px) 'Space Grotesk', sans-serif; letter-spacing: -2px; }
+h1 span { color: var(--blue); }
+.subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+.scoreboard { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; gap: 12px; margin: 0 auto 22px; max-width: 650px; }
+.team-card { min-width: 0; padding: 17px 20px 14px; text-align: center; border: 1px solid #2a3656; border-radius: 17px; background: linear-gradient(145deg, #182440, #121a30); transition: border-color .2s, transform .2s; }
+.team-card.active { border-color: var(--blue); box-shadow: 0 0 0 1px #4c9aff22, 0 10px 35px #0003; transform: translateY(-2px); }
+#team-card-1.active { border-color: var(--purple); }
+.team-card label, .team-caption { display: block; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
+.team-name { width: 100%; margin: 7px 0 1px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); text-align: center; font-weight: 700; font-size: 15px; }
+.score { display: block; margin: 7px 0 0; font: 700 35px 'Space Grotesk', sans-serif; }
+#team-card-0 .score { color: var(--blue); }
+#team-card-1 .score { color: var(--purple); }
+.team-caption { margin-top: -1px; font-size: 8px; }
+.versus { color: #6d7b9f; text-align: center; font: 700 12px 'Space Grotesk', sans-serif; }
+.game-panel { padding: 25px 28px 23px; border: 1px solid #2a3656; border-radius: 20px; background: linear-gradient(145deg, #182440, #121a30); box-shadow: 0 18px 55px #0003; }
+.question-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.turn-label { text-align: right; }
+.turn-label strong { color: var(--blue); }
+.progress-track { height: 5px; margin: 13px 0 24px; overflow: hidden; border-radius: 9px; background: #2a3656; }
+.progress-fill { width: 12.5%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--purple)); transition: width .25s; }
+.category { color: var(--purple); font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+h2 { max-width: 720px; margin: 8px 0 22px; font: 600 clamp(21px, 4vw, 29px) 'Space Grotesk', sans-serif; line-height: 1.25; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.answer-button { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 15px; border: 1px solid #354263; border-radius: 12px; background: #1b2745; color: var(--text); text-align: left; cursor: pointer; transition: .15s ease; }
+.answer-button:hover:not(:disabled) { border-color: var(--blue); background: #243457; transform: translateY(-1px); }
+.answer-key { display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: #2b3a5e; color: #cbd6f3; font-size: 11px; font-weight: 800; }
+.answer-button.correct { border-color: var(--green); background: #153b39; }
+.answer-button.wrong { border-color: var(--red); background: #402536; }
+.answer-button:disabled { cursor: default; }
+.feedback { min-height: 22px; margin: 17px 0 14px; color: var(--muted); font-size: 13px; }
+.feedback.good { color: var(--green); }
+.feedback.bad { color: var(--red); }
+.game-actions { display: flex; justify-content: space-between; gap: 12px; }
+.primary-button, .secondary-button { min-height: 43px; padding: 0 17px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.primary-button { border: 0; background: linear-gradient(100deg, #398df5, #7666ee); color: white; }
+.primary-button:disabled { opacity: .4; cursor: not-allowed; }
+.primary-button span { margin-left: 8px; }
+.secondary-button { border: 1px solid #3a496b; background: transparent; color: #c5cee5; }
+footer { padding-top: 25px; color: #647294; text-align: center; font-size: 9px; font-weight: 800; letter-spacing: 1.7px; }
+footer span { padding: 0 5px; color: var(--blue); }
+@media (max-width: 560px) {
+  .app { width: min(100% - 22px, 500px); padding-top: 16px; }
+  .intro { padding: 34px 0 22px; }
+  .scoreboard { grid-template-columns: 1fr 25px 1fr; gap: 6px; }
+  .team-card { padding: 14px 8px 12px; }
+  .team-name { font-size: 12px; }
+  .game-panel { padding: 19px 15px; }
+  .question-meta { font-size: 8px; }
+  .answers { grid-template-columns: 1fr; gap: 8px; }
+  .answer-button { min-height: 51px; }
+  .game-actions { flex-direction: column-reverse; }
+  .game-actions button { width: 100%; }
+}
