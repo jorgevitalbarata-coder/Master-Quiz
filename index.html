@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152b">
+  <meta name="description" content="Master Quiz — um jogo de perguntas para jogar em turma.">
+  <title>Master Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Master Quiz início"><span class="brand-mark">M</span><span>MASTER<span class="brand-accent">QUIZ</span></span></a>
+      <span class="mode-pill"><span class="live-dot"></span> MODO TURMA</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">O DESAFIO COMEÇA AGORA</p>
+      <h1>Quem sabe <span>mais?</span></h1>
+      <p class="subtitle">Duas equipas. Perguntas rápidas. Uma só vencedora.</p>
+    </section>
+
+    <section class="scoreboard" aria-label="Marcador">
+      <article class="team-card active" id="team-card-0">
+        <label for="team-name-0">EQUIPA 1</label>
+        <input id="team-name-0" class="team-name" value="Equipa Azul" maxlength="18" aria-label="Nome da equipa 1">
+        <strong class="score" id="score-0">0</strong>
+        <span class="team-caption">PONTOS</span>
+      </article>
+      <div class="versus">VS</div>
+      <article class="team-card" id="team-card-1">
+        <label for="team-name-1">EQUIPA 2</label>
+        <input id="team-name-1" class="team-name" value="Equipa Roxa" maxlength="18" aria-label="Nome da equipa 2">
+        <strong class="score" id="score-1">0</strong>
+        <span class="team-caption">PONTOS</span>
+      </article>
+    </section>
+
+    <section class="game-panel">
+      <div class="question-meta">
+        <span id="question-number">PERGUNTA 1 / 8</span>
+        <span class="turn-label">A JOGAR: <strong id="active-team-name">Equipa Azul</strong></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="category" id="category">CULTURA GERAL</p>
+      <h2 id="question">A preparar a primeira pergunta...</h2>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" aria-live="polite">Escolhe a resposta certa para ganhar pontos.</p>
+      <div class="game-actions">
+        <button class="secondary-button" id="switch-team" type="button">Trocar equipa</button>
+        <button class="primary-button" id="next-question" type="button" disabled>Próxima pergunta <span>→</span></button>
+      </div>
+    </section>
+
+    <footer>MASTER QUIZ <span>·</span> FEITO PARA JOGAR EM TURMA</footer>
+  </main>
+</body>
+</html>
